@@ -45,7 +45,7 @@ fn read_varint(b: const u8[:], pos: i64&) -> i64 {
         if pos < 0 || pos >= b.len { return -1; }
         let x = b[pos]; pos += 1;
         if j == 8 {
-            if v > 36028797018963967 { return -1; }
+            if v > 36028797018963967 { break; }
             return v * 256 + x;
         }
         v = v * 128 + (x & 127);
